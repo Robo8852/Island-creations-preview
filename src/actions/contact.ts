@@ -5,7 +5,7 @@ import { contactSchema, type ContactFormValues } from "@/lib/schemas";
 import { ContactNotification } from "@/emails/contact-notification";
 import { ContactConfirmation } from "@/emails/contact-confirmation";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const getResend = () => new Resend(process.env.RESEND_API_KEY!);
 
 const FROM_EMAIL =
     process.env.FROM_EMAIL || "Island Creations <noreply@islandcreationslandscaping.com>";
@@ -28,6 +28,7 @@ export async function submitContact(
     const data = parsed.data;
 
     try {
+        const resend = getResend();
         await Promise.all([
             resend.emails.send({
                 from: FROM_EMAIL,
